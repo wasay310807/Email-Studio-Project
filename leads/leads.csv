@@ -1,0 +1,25 @@
+first_name,last_name,email,group,joined_on,consent
+Ayesha,Khan,ayesha.khan@example.com,tea-curious,2026-09-14,waitlist form
+Marcus,Reid,marcus.reid@example.com,tea-curious,2026-09-19,waitlist form
+Hina,Qureshi,hina.qureshi@example.com,tea-curious,2026-09-28,waitlist form
+Diego,Alvarez,diego.alvarez@example.com,tea-curious,2026-10-06,waitlist form
+Ingrid,Dahl,ingrid.dahl@example.com,tea-curious,2026-10-21,waitlist form
+Kwame,Boateng,kwame.boateng@example.com,tea-curious,2026-11-03,waitlist form
+Lucy,Harper,lucy.harper@example.com,tea-curious,2026-11-19,waitlist form
+Arjun,Patel,arjun.patel@example.com,tea-curious,2026-12-07,waitlist form
+Tom,Becker,tom.becker@example.com,gift-buyers,2026-09-22,waitlist form
+Sana,Iqbal,sana.iqbal@example.com,gift-buyers,2026-09-30,waitlist form
+Isabel,Moreau,isabel.moreau@example.com,gift-buyers,2026-10-09,waitlist form
+Henry,Coleman,henry.coleman@example.com,gift-buyers,2026-10-18,waitlist form
+Leila,Haddad,leila.haddad@example.com,gift-buyers,2026-11-01,waitlist form
+Marta,Kowalska,marta.kowalska@example.com,gift-buyers,2026-11-14,waitlist form
+Ben,Ashford,ben.ashford@example.com,gift-buyers,2026-11-28,waitlist form
+Ngozi,Eze,ngozi.eze@example.com,gift-buyers,2026-12-12,waitlist form
+Usman,Tariq,usman.tariq@example.com,daily-drinkers,2026-09-16,waitlist form
+Emily,Stone,emily.stone@example.com,daily-drinkers,2026-09-24,waitlist form
+Kenji,Mori,kenji.mori@example.com,daily-drinkers,2026-10-04,waitlist form
+Rosa,Delgado,rosa.delgado@example.com,daily-drinkers,2026-10-14,waitlist form
+Viktor,Hansen,viktor.hansen@example.com,daily-drinkers,2026-10-27,waitlist form
+Maryam,Siddiqui,maryam.siddiqui@example.com,daily-drinkers,2026-11-10,waitlist form
+Callum,Fraser,callum.fraser@example.com,daily-drinkers,2026-11-23,waitlist form
+Anika,Bose,anika.bose@example.com,daily-drinkers,2026-12-05,waitlist form
