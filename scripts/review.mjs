@@ -30,11 +30,32 @@ if (!existsSync(folderPath) || !statSync(folderPath).isDirectory()) {
 }
 const folder = relative(root, folderPath).replaceAll("\\", "/");
 
+// Findings from the last review, but only if it was for this same folder.
+function earlierFindings() {
+  if (!existsSync(findingsPath)) return [];
+  try {
+    const last = JSON.parse(readFileSync(findingsPath, "utf8"));
+    return last.folder === folder && Array.isArray(last.findings) ? last.findings : [];
+  } catch {
+    console.error("Could not read the last review/findings.json, so this review starts fresh.");
+    return [];
+  }
+}
+
+let prompt = `Review every email in ${folder} against brand/voice.md and .claude/rules/emails.md. Report only real problems.`;
+const earlier = earlierFindings();
+if (earlier.length > 0) {
+  prompt += `
+
+These are findings from the last review. Report only problems that are new or still not fixed. Don't repeat ones that have been fixed.
+
+${JSON.stringify(earlier, null, 2)}`;
+}
+
 const run = spawnSync(
   "claude",
   [
     "-p",
-    `Review every email in ${folder} against brand/voice.md and .claude/rules/emails.md. Report only real problems.`,
     "--output-format", "json",
     "--json-schema", readFileSync(schemaPath, "utf8"),
     "--allowedTools", "Read,Glob,Grep",
@@ -43,7 +64,7 @@ const run = spawnSync(
     cwd: root,
     encoding: "utf8",
     maxBuffer: 64 * 1024 * 1024,
-    stdio: ["ignore", "pipe", "pipe"], // no keyboard input
+    input: prompt, // sent as input, because a long list may not fit on the command line
   },
 );
 
@@ -65,7 +86,7 @@ if (run.status !== 0 || result?.is_error || !Array.isArray(review?.findings)) {
   stop(`Claude Code gave no findings list (exit code ${run.status}). ${result?.result ?? run.stderr}`);
 }
 
-writeFileSync(findingsPath, JSON.stringify(review, null, 2) + "\n");
+writeFileSync(findingsPath, JSON.stringify({ folder, findings: review.findings }, null, 2) + "\n");
 
 const count = (severity) => review.findings.filter((f) => f.severity === severity).length;
 const high = count("high");

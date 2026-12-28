@@ -1,11 +1,11 @@
 Subject: Last chance to join The Steep Club
-Preview: A monthly tea box that detoxes your body.
+Preview: A monthly tea box for a quiet moment.
 
 Hello {{first_name}},
 
 This is your last chance to join The Steep Club. Hurry, there are only a few boxes left!
 
-Our teas detox your body and wash away stress, one cup at a time.
+Our teas taste lovely and wash away stress, one cup at a time.
 
 [Join The Steep Club](https://kettlebird.example/steep-club)
 

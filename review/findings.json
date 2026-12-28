@@ -1,11 +1,40 @@
 {
+  "folder": "campaigns/test-bad",
   "findings": [
     {
-      "file": "campaigns/steep-club-launch/emails/02-inside-the-box.md",
-      "line": 14,
-      "severity": "low",
-      "problem": "An unresolved [CONFIRM: photo of the real box...] placeholder is still in the body. It violates neither voice.md nor emails.md (it is not a second link, and it is tracked in notes/practice-facts.md as an intended pending item), but it is a genuine pre-send blocker. The same placeholder appears in all four 02-inside-the-box.md files (base, daily-drinkers, gift-buyers, tea-curious), each on line 14.",
-      "fix": "Before sending, replace the placeholder with the real box photo plus a short alt description for people who cannot see it, in all four 02-inside-the-box.md copies."
+      "file": "campaigns/test-bad/emails/01-bad.md",
+      "line": 6,
+      "severity": "high",
+      "problem": "\"Hurry\" is a pushy phrase. brand/voice.md section 3 lists \"Hurry!\" as a phrase to avoid. Still present.",
+      "fix": "Drop \"Hurry\" and the urgency. Use a warm, calm invitation instead."
+    },
+    {
+      "file": "campaigns/test-bad/emails/01-bad.md",
+      "line": 6,
+      "severity": "high",
+      "problem": "\"there are only a few boxes left\" is a false shortage. brand/voice.md section 4 bans this unless it is true, and no fact confirms it. Still present.",
+      "fix": "Remove the shortage claim, or ask the owner to confirm real stock numbers before making any such statement."
+    },
+    {
+      "file": "campaigns/test-bad/emails/01-bad.md",
+      "line": 8,
+      "severity": "high",
+      "problem": "\"wash away stress\" is a health promise (relieving/curing stress), which brand/voice.md section 4 bans (e.g. \"cures stress\"). The earlier \"detox your body\" wording was removed, but this stress claim remains.",
+      "fix": "Describe the teas honestly with no health claim, e.g. \"Our teas taste lovely and give you a quiet moment, one cup at a time.\""
+    },
+    {
+      "file": "campaigns/test-bad/emails/01-bad.md",
+      "line": 12,
+      "severity": "high",
+      "problem": "This is a second link (to .../inside-the-box). emails.md rule 3 requires exactly one main link, written with the fixed address https://kettlebird.example/steep-club. Still present.",
+      "fix": "Remove this second link so the email has only the one main link on line 10."
+    },
+    {
+      "file": "campaigns/test-bad/emails/01-bad.md",
+      "line": 1,
+      "severity": "medium",
+      "problem": "The subject \"Last chance to join The Steep Club\" is pushy and urgency-driven, against brand/voice.md section 3 (avoid pushy phrases) and the warm, calm tone. Still present.",
+      "fix": "Rewrite the subject in a warm, inviting tone, e.g. \"Subject: Your invitation to The Steep Club\"."
     }
   ]
 }
