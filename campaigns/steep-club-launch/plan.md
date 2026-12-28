@@ -50,13 +50,13 @@ If we don't know someone's group, send them the beginner version.
 
 ## 5. Calendar
 
-| Week | Date | Email | Goes to | Example subject line |
-|---|---|---|---|---|
-| **1** | Mon 4 Jan | 1. The Steep Club opens (3 versions) | Everyone | Welcome to The Steep Club |
-| **1** | Thu 7 Jan | 2. Inside the box | Not yet joined | A look inside your monthly box |
-| **2** | Tue 12 Jan | 3. Help for each group (3 versions) | Not yet joined | See the list below |
-| **3** | Tue 19 Jan | 4. Common questions | Not yet joined | How The Steep Club works |
-| **4** | Tue 26 Jan | 5. A friendly final invitation | Not yet joined | Shall we save you a cup? |
+| Week | Date | Email | Goes to | Purpose | Example subject line |
+|---|---|---|---|---|---|
+| **1** | Mon 4 Jan | 1. The Steep Club opens (3 versions) | Everyone | Announce the club and invite people to join | Welcome to The Steep Club |
+| **1** | Thu 7 Jan | 2. Inside the box | Not yet joined | Show what arrives each month | A look inside your monthly box |
+| **2** | Tue 12 Jan | 3. Help for each group (3 versions) | Not yet joined | Answer each group's main worry | See the list below |
+| **3** | Tue 19 Jan | 4. Common questions | Not yet joined | Explain price, delivery and cancelling clearly | How The Steep Club works |
+| **4** | Tue 26 Jan | 5. A friendly final invitation | Not yet joined | Invite people one last time, and ask what held them back | Shall we save you a cup? |
 
 **Email 3 subject lines**
 
