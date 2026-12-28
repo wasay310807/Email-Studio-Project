@@ -7,15 +7,15 @@ Half the fun of a parcel is lifting the lid. The Steep Club is our monthly tea b
 
 Here is what you will find in the first Steep Club box:
 
-- **The tea:** [CONFIRM: names of the teas and how much of each]
-- **How it tastes:** [CONFIRM: a short, plain description of each tea]
-- **How to make it:** [CONFIRM: whether brewing steps are included in the box]
+- **The tea:** English Breakfast, Earl Grey and Peppermint. There are 25 g of each, enough for about 10 cups per tea.
+- **How it tastes:** English Breakfast is full and malty, and goes well with milk. Earl Grey is a black tea with a bright, citrus taste. Peppermint is a fresh, minty herbal tea with no caffeine.
+- **How to make it:** A small card in the box gives simple steps for each tea.
 
 [CONFIRM: photo of the real box, with a short description for people who cannot see it]
 
-**What about next month?** [CONFIRM: how often the teas change]
+**What about next month?** Every month brings three different teas. Two are black, green or oolong (a tea between green and black), and one is herbal.
 
-**When will it arrive?** [CONFIRM: first delivery date and where we deliver]
+**When will it arrive?** Join by 31 January, and your first box will arrive by Monday 15 February 2027. We deliver to UK addresses only.
 
 Put the kettle on, and perhaps find a biscuit.
 
