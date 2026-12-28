@@ -1,0 +1,59 @@
+# Reviews campaign emails on every pull request.
+#
+# Needs a repository secret called ANTHROPIC_API_KEY.
+#
+# The check fails if the review finds a high severity problem (exit code 1),
+# or if the review could not run (exit code 2).
+
+name: Review emails
+
+on: pull_request
+
+# This job may read the project, but not change it.
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2 # so we can see what the pull request changes
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.358
+
+      - name: Review the campaigns
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD)
+
+          # If the rules or the review itself changed, review every campaign.
+          everything=no
+          if grep -qE '^(brand/voice\.md|\.claude/rules/emails\.md|scripts/review\.mjs|review/findings\.schema\.json|\.github/workflows/review-emails\.yml)$' <<< "$changed"; then
+            everything=yes
+          fi
+
+          worst=0
+          for path in campaigns/*/; do
+            folder=${path%/}
+            # test-bad is wrong on purpose, so it would always fail.
+            if [ "$folder" = "campaigns/test-bad" ]; then continue; fi
+            if [ "$everything" = no ] && ! grep -qF "$folder/" <<< "$changed"; then continue; fi
+
+            code=0
+            node scripts/review.mjs "$folder" || code=$?
+            if [ "$code" -le 1 ]; then cat review/findings.json; fi
+            if [ "$code" -gt "$worst" ]; then worst=$code; fi
+          done
+
+          echo "Finished. Worst exit code: $worst"
+          exit "$worst"
