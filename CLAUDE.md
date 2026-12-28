@@ -9,6 +9,12 @@ This studio is for planning and writing email campaigns for a small business.
 - `campaigns/`: campaign plans and email drafts, with one folder for each campaign.
 - `notes/`: research, decisions and anything else worth remembering.
 
+## Brand voice
+
+Follow this guide in every email and campaign:
+
+@brand/voice.md
+
 ## Rules
 
 1. Write in plain English. Use short sentences and everyday words, and explain any technical term.
