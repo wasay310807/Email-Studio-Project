@@ -1,6 +1,11 @@
 # Personal Claude Code settings
 .claude/settings.local.json
 
+# Passwords and API keys (never share these)
+.env
+.env.*
+!.env.example
+
 # System files
 .DS_Store
 Thumbs.db
