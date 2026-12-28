@@ -1,0 +1,11 @@
+{
+  "findings": [
+    {
+      "file": "campaigns/steep-club-launch/emails/02-inside-the-box.md",
+      "line": 14,
+      "severity": "low",
+      "problem": "An unresolved [CONFIRM: photo of the real box...] placeholder is still in the body. It violates neither voice.md nor emails.md (it is not a second link, and it is tracked in notes/practice-facts.md as an intended pending item), but it is a genuine pre-send blocker. The same placeholder appears in all four 02-inside-the-box.md files (base, daily-drinkers, gift-buyers, tea-curious), each on line 14.",
+      "fix": "Before sending, replace the placeholder with the real box photo plus a short alt description for people who cannot see it, in all four 02-inside-the-box.md copies."
+    }
+  ]
+}
