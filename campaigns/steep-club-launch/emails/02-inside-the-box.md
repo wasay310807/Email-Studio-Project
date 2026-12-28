@@ -3,7 +3,7 @@ Preview: Lift the lid with us and see what arrives at your door.
 
 Hello {{first_name}},
 
-Half the fun of a parcel is lifting the lid. Today, we thought we would let you peek.
+Half the fun of a parcel is lifting the lid. The Steep Club is our monthly tea box, and today we thought we would let you peek.
 
 Here is what you will find in the first Steep Club box:
 
@@ -17,7 +17,7 @@ Here is what you will find in the first Steep Club box:
 
 **When will it arrive?** [CONFIRM: first delivery date and where we deliver]
 
-All that's left for you to supply is the hot water, and perhaps a biscuit.
+Put the kettle on, and perhaps find a biscuit.
 
 [See the box and join](https://kettlebird.example/steep-club)
 

@@ -1,5 +1,5 @@
 Subject: How The Steep Club works
-Preview: Price, delivery, gifts and cancelling, all answered in plain words.
+Preview: Price, delivery and cancelling, answered in plain words.
 
 Hello {{first_name}},
 
@@ -15,10 +15,10 @@ It's good to know what you are joining before you join it. So pour yourself some
 [CONFIRM: how to cancel, any notice needed, and any conditions]
 
 **I'm new to tea. Is this for me?**
-Yes, very much so. You don't need to know a thing about tea to enjoy a cup of it. Start with one, and see what you like.
+Yes, very much so. You don't need to know a thing about tea to enjoy a cup of it. Start with one cup, and see what you like.
 
 **I already have a favourite tea. Why join?**
-Keep your favourite, of course. The club is a chance to steep something different beside it. [CONFIRM: how the teas differ from month to month]
+Keep your favourite, of course. The club is one more reason to steep a cup. [CONFIRM: how the teas differ from month to month]
 
 **Can I give it as a gift?**
 [CONFIRM: whether gifts are possible, how many months they last, and how delivery works]

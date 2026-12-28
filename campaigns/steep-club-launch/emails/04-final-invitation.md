@@ -5,7 +5,7 @@ Hello {{first_name}},
 
 This is our last launch email about The Steep Club, so we will keep it short enough to read while the kettle boils.
 
-If you would like a box of tea at your door each month, we would be delighted to welcome you. You will be in good company, with fellow tea lovers and curious beginners alike.
+If you would like a box of tea at your door each month, we would be delighted to welcome you. The club is for fellow tea lovers and curious beginners alike. It costs [CONFIRM: price and how often it renews].
 
 [Join The Steep Club](https://kettlebird.example/steep-club)
 
