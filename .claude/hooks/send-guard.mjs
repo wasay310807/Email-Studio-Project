@@ -15,7 +15,16 @@ const ALWAYS_BLOCK = [
   "create-automation",
   "send-inbox-draft",
   "send-new-inbox-email",
+  "reply-to-inbox-thread-email",
+  "forward-inbox-thread-email",
+  "send-event",
+  "duplicate-automation",
+  "update-inbox-agent",
+  "update-email",
 ];
+
+// Tools added to Resend later are blocked if their name says they send email.
+const LOOKS_LIKE_SENDING = /^(send|reply|forward)-/;
 
 // One plain address: no spaces, commas, brackets or second @ sign.
 const PLAIN_ADDRESS = /^[^\s@,;:<>()[\]"\\]+@[^\s@,;:<>()[\]"\\]+$/;
@@ -72,7 +81,17 @@ try {
   const input = call.tool_input;
 
   if (ALWAYS_BLOCK.includes(tool)) {
-    block(`${tool} is never allowed, because it can reach whole lists of people.`);
+    block(`${tool} is never allowed, because it can lead to email reaching real people.`);
+  }
+
+  // An automation can email people by itself, so it may only be switched off.
+  if (tool === "update-automation") {
+    const onlySwitchesOff =
+      input?.status === "disabled" &&
+      Object.keys(input).every((key) => key === "id" || key === "status");
+    if (!onlySwitchesOff) {
+      block("update-automation is only allowed for switching an automation off.");
+    }
   }
 
   if (CHECK_ADDRESSES.includes(tool)) {
@@ -82,6 +101,8 @@ try {
       block("I could not find any emails to check.");
     }
     for (const email of emails) checkEmail(email, myEmail);
+  } else if (LOOKS_LIKE_SENDING.test(tool)) {
+    block(`${tool} looks like it sends email, and the guard does not know how to check it.`);
   }
 
   process.exit(0);
