@@ -1,5 +1,5 @@
-Subject: Welcome to The Steep Club
-Preview: You joined our waitlist. Now the door is open, and the kettle is on.
+Subject: Pause, pour, sip: The Steep Club is open
+Preview: You joined our waitlist, and now the kettle is on.
 
 Hello {{first_name}},
 
@@ -9,9 +9,9 @@ Today, The Steep Club is open.
 
 The idea is simple. Each month, we send a box of tea to your door. You put the kettle on, choose a favourite cup and enjoy a quiet moment.
 
-**You don't need to be a tea expert.** There are no tests to pass and no special words to learn. If you can boil a kettle, you are more than qualified.
+**You don't need to be a tea expert.** There are no tests to pass and no long words to learn. To steep simply means to let tea sit in hot water. If you can boil a kettle, you are more than qualified.
 
-The club costs [CONFIRM: price and how often it renews]. You can read about the box, delivery and cancelling before you decide.
+The club costs £18 a month, including delivery, and renews each month until you cancel. You can read about the box, delivery and cancelling before you decide.
 
 [Join The Steep Club](https://kettlebird.example/steep-club)
 

@@ -1,0 +1,33 @@
+{
+  "folder": "campaigns/steep-club-launch",
+  "findings": [
+    {
+      "file": "campaigns/steep-club-launch/emails/02-inside-the-box.md",
+      "line": 14,
+      "severity": "medium",
+      "problem": "The body contains the literal placeholder '[CONFIRM: photo of the real box, with a short description for people who cannot see it]'. This is an unresolved draft marker that would be sent as-is, appearing in the reader's inbox. It is not a voice or file-rule violation, but the email is not send-ready until the owner supplies the photo and its alt text.",
+      "fix": "Ask the owner for the real box photo and a short text description (alt text) for people who cannot see it, then replace the placeholder line with the image and description. Do not send until this is resolved."
+    },
+    {
+      "file": "campaigns/steep-club-launch/groups/daily-drinkers/emails/02-inside-the-box.md",
+      "line": 14,
+      "severity": "medium",
+      "problem": "Same unresolved '[CONFIRM: photo of the real box...]' placeholder left in the body. It would ship literally in the email.",
+      "fix": "Replace with the real box photo and a short text description once the owner provides them; do not send until resolved."
+    },
+    {
+      "file": "campaigns/steep-club-launch/groups/gift-buyers/emails/02-inside-the-box.md",
+      "line": 14,
+      "severity": "medium",
+      "problem": "Same unresolved '[CONFIRM: photo of the real box...]' placeholder left in the body. It would ship literally in the email.",
+      "fix": "Replace with the real box photo and a short text description once the owner provides them; do not send until resolved."
+    },
+    {
+      "file": "campaigns/steep-club-launch/groups/tea-curious/emails/02-inside-the-box.md",
+      "line": 14,
+      "severity": "medium",
+      "problem": "Same unresolved '[CONFIRM: photo of the real box...]' placeholder left in the body. It would ship literally in the email.",
+      "fix": "Replace with the real box photo and a short text description once the owner provides them; do not send until resolved."
+    }
+  ]
+}

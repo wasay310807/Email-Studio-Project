@@ -52,7 +52,7 @@ If we don't know someone's group, send them the beginner version.
 
 | Week | Date | Email | Goes to | Purpose | Example subject line |
 |---|---|---|---|---|---|
-| **1** | Mon 4 Jan | 1. The Steep Club opens (3 versions) | Everyone | Announce the club and invite people to join | Welcome to The Steep Club |
+| **1** | Mon 4 Jan | 1. The Steep Club opens (3 versions) | Everyone | Announce the club and invite people to join | The Steep Club is open |
 | **1** | Thu 7 Jan | 2. Inside the box | Not yet joined | Show what arrives each month | A look inside your monthly box |
 | **2** | Tue 12 Jan | 3. Help for each group (3 versions) | Not yet joined | Answer each group's main worry | See the list below |
 | **3** | Tue 19 Jan | 4. Common questions | Not yet joined | Explain price, delivery and cancelling clearly | How The Steep Club works |
