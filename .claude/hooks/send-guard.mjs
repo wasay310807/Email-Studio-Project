@@ -1,4 +1,5 @@
-// Send guard: stops Claude from emailing the wrong people through Resend.
+// Send guard: stops Claude from emailing the wrong people through Resend, or
+// changing the Resend account.
 //
 // Claude Code runs this before every Resend tool call and passes the call in
 // as JSON. Exit code 0 allows the call. Exit code 2 blocks it, and the printed
@@ -10,21 +11,27 @@
 import { readFileSync, writeSync } from "node:fs";
 
 const CHECK_ADDRESSES = ["send-email", "send-batch-emails"];
-const ALWAYS_BLOCK = [
-  "send-broadcast",
-  "create-automation",
-  "send-inbox-draft",
-  "send-new-inbox-email",
-  "reply-to-inbox-thread-email",
-  "forward-inbox-thread-email",
-  "send-event",
-  "duplicate-automation",
-  "update-inbox-agent",
-  "update-email",
-];
 
-// Tools added to Resend later are blocked if their name says they send email.
-const LOOKS_LIKE_SENDING = /^(send|reply|forward)-/;
+// These only look things up.
+const READ_ONLY = /^(get|list|search)-/;
+
+// These only write drafts, or stop something from being sent.
+const SAFE = [
+  "create-broadcast",
+  "update-broadcast",
+  "duplicate-broadcast",
+  "compose-broadcast",
+  "cancel-broadcast",
+  "create-template",
+  "update-template",
+  "duplicate-template",
+  "compose-template",
+  "create-inbox-draft",
+  "update-inbox-draft",
+  "cancel-email",
+  "connect-to-editor",
+  "disconnect-from-editor",
+];
 
 // One plain address: no spaces, commas, brackets or second @ sign.
 const PLAIN_ADDRESS = /^[^\s@,;:<>()[\]"\\]+@[^\s@,;:<>()[\]"\\]+$/;
@@ -80,10 +87,6 @@ try {
   const tool = call.tool_name.replace(/^mcp__resend__/, "");
   const input = call.tool_input;
 
-  if (ALWAYS_BLOCK.includes(tool)) {
-    block(`${tool} is never allowed, because it can lead to email reaching real people.`);
-  }
-
   // An automation can email people by itself, so it may only be switched off.
   if (tool === "update-automation") {
     const onlySwitchesOff =
@@ -94,6 +97,13 @@ try {
     }
   }
 
+  // Everything else is blocked: tools that send in other ways, change the
+  // account, add contacts or delete things, and any tool Resend adds later.
+  const known = CHECK_ADDRESSES.includes(tool) || SAFE.includes(tool) || READ_ONLY.test(tool);
+  if (!known && tool !== "update-automation") {
+    block(`${tool} is not on the list of safe tools, because it can send email or change the Resend account.`);
+  }
+
   if (CHECK_ADDRESSES.includes(tool)) {
     const myEmail = readAddress(process.env.MY_EMAIL);
     const emails = tool === "send-batch-emails" ? input?.emails : [input];
@@ -101,8 +111,6 @@ try {
       block("I could not find any emails to check.");
     }
     for (const email of emails) checkEmail(email, myEmail);
-  } else if (LOOKS_LIKE_SENDING.test(tool)) {
-    block(`${tool} looks like it sends email, and the guard does not know how to check it.`);
   }
 
   process.exit(0);

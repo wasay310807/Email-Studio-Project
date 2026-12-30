@@ -1,4 +1,4 @@
-Subject: The Steep Club is open
+Subject: Pause, pour, sip: The Steep Club is open
 Preview: You joined our waitlist, and now the kettle is on.
 
 Hello {{first_name}},

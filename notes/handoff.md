@@ -6,4 +6,4 @@
 - **Angle B, discovering new teas:** best line is "The Steep Club is open: come and find a new tea".
 - **My pick: Angle A, with the line above.** It shares the news and matches email 01, which is about a quiet moment and doesn't describe the teas.
 - **Weak spots:** Angle B may suit daily drinkers better, and neither angle speaks to gift buyers.
-- **Before sending:** group needs are guesses, not research, and product facts are made up. The main email 01 now has the Angle A subject line; the three group copies still have the old one.
+- **Before sending:** group needs are guesses, not research, and product facts are made up. Email 01 and its three group copies now use the Angle A subject line.

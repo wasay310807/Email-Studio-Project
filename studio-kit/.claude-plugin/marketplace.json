@@ -1,0 +1,14 @@
+{
+  "name": "studio-kit",
+  "description": "Reusable tools for planning and reviewing email campaigns.",
+  "owner": {
+    "name": "wasay3sp"
+  },
+  "plugins": [
+    {
+      "name": "studio-kit",
+      "source": "./",
+      "description": "Personalize, review and safely test email campaigns in any client's email studio."
+    }
+  ]
+}

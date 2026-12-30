@@ -1,0 +1,9 @@
+{
+  "name": "studio-kit",
+  "version": "0.1.0",
+  "description": "Personalize, review and safely test email campaigns in any client's email studio.",
+  "author": {
+    "name": "wasay3sp"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__resend__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/../studio-kit/hooks/send-guard.mjs"
+            ],
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

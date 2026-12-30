@@ -1,4 +1,4 @@
-# Reviews campaign emails on every pull request.
+# Reviews campaign emails on every pull request, for both practice clients.
 #
 # Needs a repository secret called ANTHROPIC_API_KEY.
 #
@@ -18,12 +18,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: Check the API key is set up
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::No emails were reviewed. Add a repository secret called ANTHROPIC_API_KEY, then run this again."
+            exit 2
+          fi
+
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 2 # so we can see what the pull request changes
           persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -35,25 +44,35 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           changed=$(git diff --name-only HEAD^1 HEAD)
-
-          # If the rules or the review itself changed, review every campaign.
-          everything=no
-          if grep -qE '^(brand/voice\.md|\.claude/rules/emails\.md|scripts/review\.mjs|review/findings\.schema\.json|\.github/workflows/review-emails\.yml)$' <<< "$changed"; then
-            everything=yes
-          fi
-
           worst=0
-          for path in campaigns/*/; do
-            folder=${path%/}
-            # test-bad is wrong on purpose, so it would always fail.
-            if [ "$folder" = "campaigns/test-bad" ]; then continue; fi
-            if [ "$everything" = no ] && ! grep -qF "$folder/" <<< "$changed"; then continue; fi
 
-            code=0
-            node scripts/review.mjs "$folder" || code=$?
-            if [ "$code" -le 1 ]; then cat review/findings.json; fi
-            if [ "$code" -gt "$worst" ]; then worst=$code; fi
-          done
+          # Use: review_client <folder> <review script, seen from that folder> <files that affect every email>
+          review_client() {
+            local client=$1 script=$2 shared=$3 everything=no path folder code
+
+            # If the rules or the review itself changed, review every campaign.
+            if grep -qE "^($shared|\.github/workflows/review-emails\.yml)$" <<< "$changed"; then
+              everything=yes
+            fi
+
+            for path in "$client"/campaigns/*/; do
+              folder=${path%/}
+              folder=${folder#./}
+              # test-bad is wrong on purpose, so it would always fail.
+              if [ "$folder" = "campaigns/test-bad" ]; then continue; fi
+              if [ "$everything" = no ] && ! grep -q "^$folder/" <<< "$changed"; then continue; fi
+
+              code=0
+              (cd "$client" && node "$script" "campaigns/${folder##*/}") || code=$?
+              if [ "$code" -le 1 ]; then cat "$client/review/findings.json"; fi
+              if [ "$code" -gt "$worst" ]; then worst=$code; fi
+            done
+          }
+
+          review_client . scripts/review.mjs \
+            'brand/voice\.md|\.claude/rules/emails\.md|scripts/review\.mjs|review/findings\.schema\.json'
+          review_client client-two ../studio-kit/scripts/review.mjs \
+            'client-two/brand/voice\.md|client-two/\.claude/rules/emails\.md|studio-kit/scripts/review\.mjs|studio-kit/review/findings\.schema\.json'
 
           echo "Finished. Worst exit code: $worst"
           exit "$worst"

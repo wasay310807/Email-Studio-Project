@@ -1,6 +1,19 @@
 # The Steep Club launch plan
 
-Prepared 28 December 2026 for Kettlebird Tea, a made-up practice brand. It follows `brand/voice.md`. This is a plan only: no emails have been written in full or sent.
+Prepared 28 December 2026 for Kettlebird Tea, a made-up practice brand. It follows `brand/voice.md`. No emails have been sent to real people.
+
+**Drafts so far:** four of the emails below are written, each with a version for every group. Their file numbers differ from the numbers in this plan:
+
+| In this plan | File | Status |
+|---|---|---|
+| 1. The Steep Club opens | `01-club-opens.md` | Drafted |
+| 2. Inside the box | `02-inside-the-box.md` | Drafted, needs a photo of the box |
+| 3. Help for each group | None | Not written yet |
+| 4. Common questions | `03-how-it-works.md` | Drafted |
+| 5. A friendly final invitation | `04-final-invitation.md` | Drafted |
+| Welcome email | None | Not written yet |
+
+The drafts use the made-up facts in `notes/practice-facts.md`. Real facts are still needed wherever this plan says [CONFIRM].
 
 **[CONFIRM]** marks a fact the owner must supply. We must not guess it.
 
